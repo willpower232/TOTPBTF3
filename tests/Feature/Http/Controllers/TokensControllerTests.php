@@ -92,10 +92,9 @@ abstract class TokensControllerTests extends DatabaseTestCase
 
         // I don't know how to explain the number of times this happens
         // - stan says that times does not exist but it does
-        // @phpstan-ignore method.notFound
         File::partialMock()
             ->shouldReceive('exists')
-            ->times(3)
+            ->times(3) // @phpstan-ignore method.notFound
             ->andReturn(
                 false, // where is this?
                 false, // first request
@@ -119,6 +118,7 @@ abstract class TokensControllerTests extends DatabaseTestCase
             ->assertViewIs('tokens.code')
             ->assertViewHas(
                 'image',
+                // @phpstan-ignore argument.type
                 fn ($value) => $value === 'tokenicons/' . trim($token->path, '/') . '.png'
             )
             ->assertDontSeeHtml('<span class="titlereplacement">' . $token->title . '</span>')
