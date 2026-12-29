@@ -88,7 +88,7 @@ class TokensController implements HasMiddleware
             ->distinct()
             ->where('user_id', user()->id)
             ->whereRaw('path LIKE ' . $concat, [$path])
-            ->orderBy('folder', 'ASC')
+            ->orderBy('folder', 'asc')
             ->get()
             ->map->setAppends([]) // don't append id_hash to partial selects, no base query?
             ->toArray();
